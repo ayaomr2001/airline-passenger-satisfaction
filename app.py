@@ -13,3 +13,9 @@ with col2:
     st.metric("Total Columns", df.shape[1])
 st.subheader("Dataset Preview")
 st.dataframe(df.head(10), use_container_width=True)
+st.subheader("Passenger Satisfaction Distribution")
+if "satisfaction" in df.columns:
+    satisfaction_counts = df["satisfaction"].value_counts()
+    st.bar_chart(satisfaction_counts)
+else:
+    st.warning("Satisfaction column not found.")
