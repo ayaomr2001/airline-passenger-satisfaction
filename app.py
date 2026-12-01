@@ -36,7 +36,7 @@ st.caption("EDA • Data Quality • Feature Engineering • Pipelines • Visua
 # ---------------------------------
 @st.cache_data
 def load_default_data():
-    return pd.read_csv("airline_features.csv")
+    return pd.read_csv("train.csv")
 
 
 with st.sidebar:
