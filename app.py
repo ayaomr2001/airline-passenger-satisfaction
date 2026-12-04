@@ -4,9 +4,6 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from engine import quality_report, run_pipeline, transform_new_batch
-
-
-st.markdown("""
 <style>
 /* ============================================
    MIDNIGHT AVIATION — STREAMLIT DESIGN SYSTEM
