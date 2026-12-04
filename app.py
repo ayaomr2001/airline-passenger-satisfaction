@@ -4,9 +4,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from engine import quality_report, run_pipeline, transform_new_batch
-st.set_page_config(
-    page_title="Airline Passenger Satisfaction", page_icon="✈️",layout="wide")
-st.markdown("""
+
 
 st.markdown("""
 <style>
