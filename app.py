@@ -1,19 +1,11 @@
-
 import io
 import hashlib
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
 from engine import quality_report, run_pipeline, transform_new_batch
-
 st.set_page_config(
-    page_title="Airline Passenger Satisfaction",
-    page_icon="✈️",
-    layout="wide"
-)
-
+    page_title="Airline Passenger Satisfaction", page_icon="✈️",layout="wide")
 st.markdown("""
 <style>
 .stApp {background-color: #F7F9FC;}
@@ -22,11 +14,8 @@ h1, h2, h3 {color: #16365C;}
     background: white;
     padding: 15px;
     border-radius: 12px;
-    border: 1px solid #E0E7EF;
-}
-</style>
-""", unsafe_allow_html=True)
-
+    border: 1px solid #E0E7EF;}
+</style>""", unsafe_allow_html=True)
 st.title("✈️ Airline Passenger Satisfaction")
 st.write("Interactive Data Preparation & Engineering Studio")
 st.caption("EDA • Data Quality • Feature Engineering • Pipelines • Visualization • Logging")
