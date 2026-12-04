@@ -270,6 +270,67 @@ hr {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* MIDNIGHT AVIATION — FINISHING FIXES */
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    background: #101D35 !important;
+    border: 1px solid #2A3E5B !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+    gap: 8px !important;
+}
+
+.stTabs button[data-baseweb="tab"] {
+    color: #A9BCD7 !important;
+    background: transparent !important;
+    border-radius: 9px !important;
+    border: none !important;
+}
+
+.stTabs button[data-baseweb="tab"][aria-selected="true"] {
+    background: #304E77 !important;
+    color: #F5F8FF !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background: transparent !important;
+}
+
+/* Metric values — prevent truncation */
+[data-testid="stMetricValue"] {
+    width: 100% !important;
+}
+
+[data-testid="stMetricValue"] > div {
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem) !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    min-width: 0;
+    background: #14243E !important;
+    border: 1px solid #304E77 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+}
+
+/* Section titles */
+h2, h3 {
+    font-weight: 700 !important;
+    letter-spacing: -0.025em !important;
+}
+
+/* Focus styling */
+button:focus-visible {
+    outline: 2px solid #A9BCD7 !important;
+    outline-offset: 2px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
