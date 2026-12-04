@@ -273,6 +273,17 @@ hr {
 </style>
 """, unsafe_allow_html=True)
 
+st.title("✈️ Airline Passenger Satisfaction")
+
+st.write(
+    "Interactive Data Preparation & Engineering Studio"
+)
+
+st.caption(
+    "EDA • Data Quality • Feature Engineering • "
+    "Pipelines • Visualization • Logging"
+)
+
 
 # ---------------------------------
 # Load dataset
