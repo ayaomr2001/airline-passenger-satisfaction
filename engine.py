@@ -1,16 +1,5 @@
-"""SDK DataForge Studio: reusable preprocessing functions (no Streamlit imports).
-
-The project prepares features; it DOES NOT train or evaluate a model.
-"""
 from __future__ import annotations
-
-import html
-import io
-import logging
-import re
-import time
-import uuid
-
+import html ,io, logging,re,time,import uuid
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
