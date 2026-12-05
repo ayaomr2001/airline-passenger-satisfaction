@@ -4,20 +4,12 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from engine import quality_report, run_pipeline, transform_new_batch
-
-st.set_page_config(
-    page_title="Airline Passenger Satisfaction",
-    page_icon="✈️",
-    layout="wide"
-)
-
+st.set_page_config( page_title="Airline Passenger Satisfaction", page_icon="✈️",layout="wide")
 st.markdown("""
 <style>
-
 /* ============================================
    MIDNIGHT AVIATION — STREAMLIT DESIGN SYSTEM
    ============================================ */
-
 /* 01 — Color system */
 :root {
     --navy-950: #080F1D;
@@ -30,75 +22,41 @@ st.markdown("""
     --navy-300: #A9BCD7;
     --navy-200: #DCE7F7;
     --white: #F5F8FF;
-    --border: #2A3E5B;
-}
-
+    --border: #2A3E5B;}
 /* 02 — App background */
 .stApp,
 [data-testid="stAppViewContainer"] {
     background: var(--navy-950);
-    color: var(--white);
-}
+    color: var(--white);}
 
 [data-testid="stHeader"] {
-    background: transparent;
-}
-
+    background: transparent;}
 .block-container {
     max-width: 1480px;
     padding-top: 2.2rem;
-    padding-bottom: 4rem;
-}
-
+    padding-bottom: 4rem;}
 /* 03 — Typography */
 html, body, [class*="css"] {
     font-family: "Segoe UI", Arial, sans-serif;
-}
-
-h1, h2, h3 {
+}h1, h2, h3 {
     color: var(--white) !important;
-    letter-spacing: -0.035em;
-}
-
-h1 {
-    font-size: clamp(2rem, 4vw, 3.25rem) !important;
+    letter-spacing: -0.035em;}
+h1 {font-size: clamp(2rem, 4vw, 3.25rem) !important;
     font-weight: 800 !important;
-    line-height: 1.15 !important;
-}
-
-h2 {
-    font-weight: 750 !important;
-}
-
-h3 {
-    font-weight: 700 !important;
-}
-
+    line-height: 1.15 !important;}
+h2 {font-weight: 750 !important;}
+h3 {font-weight: 700 !important;}
 [data-testid="stMarkdownContainer"] p,
-[data-testid="stText"] {
-    color: var(--navy-200);
-}
-
+[data-testid="stText"] { color: var(--navy-200);}
 [data-testid="stCaptionContainer"] p {
-    color: var(--navy-300) !important;
-}
-
+    color: var(--navy-300) !important;}
 /* 04 — Sidebar */
-[data-testid="stSidebar"] {
-    background: var(--navy-900);
-    border-right: 1px solid var(--border);
-}
-
+[data-testid="stSidebar"] { background: var(--navy-900); border-right: 1px solid var(--border);}
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: var(--white) !important;
-}
-
+[data-testid="stSidebar"] h3 { color: var(--white) !important;}
 [data-testid="stSidebar"] hr {
-    border-color: var(--border);
-}
-
+    border-color: var(--border);}
 /* 05 — Metric cards */
 [data-testid="stMetric"] {
     background: var(--navy-850);
@@ -107,27 +65,19 @@ h3 {
     padding: 22px 20px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
     transition: border-color .2s ease,
-                transform .2s ease;
-}
-
+                transform .2s ease;}
 [data-testid="stMetric"]:hover {
     border-color: var(--navy-500);
-    transform: translateY(-2px);
-}
-
+    transform: translateY(-2px);}
 [data-testid="stMetricLabel"] p {
     color: var(--navy-300) !important;
     font-size: .83rem;
     font-weight: 600;
-    letter-spacing: .025em;
-}
-
+    letter-spacing: .025em;}
 [data-testid="stMetricValue"] {
     color: var(--white) !important;
     font-weight: 800;
-    letter-spacing: -.04em;
-}
-
+    letter-spacing: -.04em;}
 /* 06 — Navigation tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
@@ -135,79 +85,54 @@ h3 {
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 7px;
-    flex-wrap: wrap;
-}
-
+    flex-wrap: wrap;}
 .stTabs [data-baseweb="tab"] {
     background: transparent;
     border-radius: 9px;
     padding: 11px 17px;
     color: var(--navy-300);
     font-weight: 600;
-    transition: background .2s ease;
-}
-
+    transition: background .2s ease;}
 .stTabs [data-baseweb="tab"]:hover {
     background: var(--navy-800);
-    color: var(--white);
-}
-
+    color: var(--white);}
 .stTabs [data-baseweb="tab"][aria-selected="true"] {
     background: var(--navy-600) !important;
-    color: var(--white) !important;
-}
-
+    color: var(--white) !important;}
 .stTabs [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-border"] {
-    display: none;
-}
-
+    display: none;}
 /* 07 — Buttons */
 .stButton > button,
 .stDownloadButton > button {
     border-radius: 10px;
     font-weight: 650;
-    transition: all .2s ease;
-}
-
+    transition: all .2s ease;}
 .stButton > button[kind="primary"] {
     background: var(--navy-600);
     color: var(--white);
     border: 1px solid var(--navy-500);
-    padding: .65rem 1.3rem;
-}
-
+    padding: .65rem 1.3rem;}
 .stButton > button[kind="primary"]:hover {
     background: var(--navy-500);
     border-color: var(--navy-300);
-    color: var(--white);
-}
-
+    color: var(--white);}
 .stDownloadButton > button {
     background: var(--navy-800);
     color: var(--white);
-    border: 1px solid var(--border);
-}
-
+    border: 1px solid var(--border);}
 .stDownloadButton > button:hover {
     background: var(--navy-700);
     border-color: var(--navy-500);
-    color: var(--white);
-}
-
+    color: var(--white);}
 /* 08 — Inputs */
 [data-baseweb="input"] > div,
 [data-baseweb="select"] > div {
     background: var(--navy-850);
     border-color: var(--border);
     color: var(--white);
-    border-radius: 10px;
-}
-
-input {
-    color: var(--white) !important;
-}
-
+    border-radius: 10px;}
+input { color: var(--white) !important;}
 /* 09 — Data tables */
 [data-testid="stDataFrame"] {
     border: 1px solid var(--border);
@@ -330,7 +255,6 @@ button:focus-visible {
     outline: 2px solid #A9BCD7 !important;
     outline-offset: 2px;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
