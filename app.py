@@ -305,10 +305,11 @@ with st.sidebar:
 
         signature = "bundled-airline-features"
         st.success("Bundled dataset loaded!")
-        st.caption(
-            "airline_features.csv is a previously prepared "
-            "dataset exported from Colab."
-        )
+       
+st.caption(
+    "The original airline passenger dataset (train.csv) is loaded by default. "
+    "You can also upload your own CSV file."
+)
 
     st.divider()
     st.info(
