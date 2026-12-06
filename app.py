@@ -390,6 +390,7 @@ with tab1:
     report = quality_report(raw_df)
     st.dataframe(report, use_container_width=True)
 
+    
     st.subheader("Missing Values by Column")
 
     missing = (
@@ -399,16 +400,27 @@ with tab1:
     )
     missing.columns = ["Column", "Missing"]
 
-    fig_missing = px.bar(
-        missing,
-        x="Column",
-        y="Missing",
-        title="Missing Values"
-    )
-    st.plotly_chart(
-        fig_missing,
-        use_container_width=True
-    )
+    # Show only columns that contain missing values
+    missing = missing[missing["Missing"] > 0]
+
+    if not missing.empty:
+        fig_missing = px.bar(
+            missing,
+            x="Column",
+            y="Missing",
+            title="Missing Values",
+            text="Missing"
+        )
+        fig_missing.update_traces(
+            textposition="outside"
+        )
+        st.plotly_chart(
+            fig_missing,
+            use_container_width=True
+        )
+    else:
+        st.success("No missing values found in the dataset.")
+
 
     if "satisfaction" in df.columns:
         st.subheader("Passenger Satisfaction")
