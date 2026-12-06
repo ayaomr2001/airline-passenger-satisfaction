@@ -1,20 +1,15 @@
 # ✈️ Airline Passenger Satisfaction
 ### Data Preparation & Engineering Application
-
 An interactive data preparation application developed using Python and Streamlit to explore, clean, transform, and visualize airline passenger satisfaction data.
-
 The project focuses on preparing a real-world dataset for further analysis and potential machine learning applications. It provides a simple interface for examining data quality, applying preprocessing techniques, and reviewing the results.
 
 **This project focuses on data preparation. No machine learning model is trained.**
-
 ---
 
 ## 📌 Project Overview
 
 Airline Passenger Satisfaction is a data preparation and engineering project that demonstrates how raw passenger data can be processed through an organized workflow.
-
 The application allows users to explore the dataset, identify missing values and duplicate records, examine numerical outliers, and apply preprocessing operations to numerical and categorical features.
-
 It also includes interactive visualizations, a configurable preprocessing pipeline, and execution logs to help users understand the steps performed during data preparation.
 
 ## 🎯 Project Objectives
