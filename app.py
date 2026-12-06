@@ -875,8 +875,11 @@ with tab4:
     or evaluate a machine learning model.
     """)
 
+    
     st.info(
-        "The bundled CSV was prepared previously "
-        "in Colab. Upload an original raw CSV to "
-        "demonstrate preprocessing on raw data."
+        "The application loads the original airline passenger "
+        "dataset (train.csv) by default. Users can also upload "
+        "their own CSV files to explore data quality and run "
+        "the preprocessing pipeline."
     )
+
