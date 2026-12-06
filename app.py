@@ -684,10 +684,23 @@ with tab3:
             "Missing Before",
             result["missing_before"]
         )
+       
         d.metric(
             "Execution Time",
             f"{result['seconds']:.2f}s"
         )
+       
+        st.info(
+            "The original dataset contains 310 missing values in "
+            "'Arrival Delay in Minutes'. Since 'Total Delay' is "
+            "calculated using arrival and departure delays, "
+            "these missing values also appear in the new feature. "
+            "Therefore, the selected features contain 620 missing "
+            "cells before preprocessing. The pipeline handles "
+            "these missing values using median imputation."
+        )
+
+       
 
         st.subheader("Before vs After Processing")
 
