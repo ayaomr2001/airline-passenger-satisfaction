@@ -690,15 +690,19 @@ with tab3:
             f"{result['seconds']:.2f}s"
         )
        
+        
         st.info(
-            "The original dataset contains 310 missing values in "
-            "'Arrival Delay in Minutes'. Since 'Total Delay' is "
-            "calculated using arrival and departure delays, "
-            "these missing values also appear in the new feature. "
-            "Therefore, the selected features contain 620 missing "
-            "cells before preprocessing. The pipeline handles "
-            "these missing values using median imputation."
+            f"The original dataset contains "
+            f"{int(raw_df.isna().sum().sum()):,} missing cells. "
+            f"The selected features contain "
+            f"{result['missing_before']:,} missing cells "
+            f"before preprocessing. Derived features such as "
+            f"'Total Delay' may also contain missing values "
+            f"when their source columns are incomplete. "
+            f"The preprocessing pipeline handles missing "
+            f"numerical values using median imputation."
         )
+
 
        
 
