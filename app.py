@@ -306,16 +306,18 @@ with st.sidebar:
         signature = "bundled-airline-features"
         st.success("Bundled dataset loaded!")
        
-st.caption(
-    "The original airline passenger dataset (train.csv) is loaded by default. "
-    "You can also upload your own CSV file."
-)
+
+    st.caption(
+        "The original airline passenger dataset (train.csv) is loaded by default. "
+        "You can also upload your own CSV file."
+    )
 
     st.divider()
     st.info(
         "This project prepares and visualizes data. "
         "No machine learning model is trained."
     )
+
 
 # Reset old results when the dataset changes
 if st.session_state.get("dataset_signature") != signature:
